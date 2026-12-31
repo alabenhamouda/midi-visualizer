@@ -14,7 +14,15 @@ The primary workflow is recording MIDI from a digital piano, playing that same M
 
 ## Project status
 
-Planning and technical validation. The application is not implemented yet; browser export capability and iPad compatibility must be validated before we commit to an implementation.
+M0 provides a responsive empty editor shell. The keyboard is decorative. Import, playback and export are disabled. See the [export investigation](docs/EXPORT.md) for codec results and the next milestone.
+
+## Local development
+
+Use Node.js 24.22.3 (see .nvmrc) with npm 11.19.1. Run `npm ci`, then `npm run dev` and open the local URL printed by Vite.
+
+- `npm run check` runs `npm run format:check`, `npm run lint`, `npm run typecheck`, `npm test` and `npm run build` (static output in dist/).
+- `npm run format` applies Prettier.
+- Run `npx playwright install --with-deps chromium` once, then `npm run smoke`. Alternatively set CHROMIUM_PATH to an installed Chromium executable.
 
 ## Documentation
 
