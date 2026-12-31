@@ -1,0 +1,5 @@
+dist
+package-lock.json
+AGENTS.md
+docs/*.md
+!docs/EXPORT.md
