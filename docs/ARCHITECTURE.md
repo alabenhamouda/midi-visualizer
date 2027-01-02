@@ -39,3 +39,9 @@ Static build, HTTPS hosting (GitHub Pages or another approved static host), no b
 - Synthesized piano sample/source license and playback approach.
 - Memory/output streaming strategy and appropriate export defaults.
 - Hosting target after proof of concept.
+
+## M2 implementation
+
+A small bounded SMF reader handles formats 0 and 1 directly to preserve raw ticks, channel, track, velocity, CC64 and tempo values with explicit validation. It skips unrelated events and rejects SMPTE timing. Events are merged by tick before integrating seconds, starting at 500,000 microseconds per quarter. Repeated notes pair FIFO within each track, channel and pitch. Unmatched releases are ignored. The UI limits bytes and retained event count to bound synchronous parsing on the main thread. These are provisional guardrails, not measured device capacities.
+
+Canvas frames use a three-second lookahead and blocks of 128 notes indexed by earliest start and latest release. Velocity controls opacity. Highlights end on note release, regardless of pedal. Silent preview ends at the last visible release and reads absolute elapsed time from performance.now(). M3 should replace this temporary clock with the shared audio transport. Tests use synthetic isolated events defined in tests/fixture.ts.
