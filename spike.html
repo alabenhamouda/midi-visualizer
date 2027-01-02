@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MP4 timing trial</title>
+    <style>
+      body {
+        font: 18px system-ui;
+        max-width: 640px;
+        margin: 6vh auto;
+        padding: 16px;
+        background: #101116;
+        color: white;
+      }
+      button,
+      a {
+        color: #cdbfff;
+        padding: 12px;
+        background: #292637;
+        font: inherit;
+      }
+      video {
+        width: 100%;
+        margin: 24px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>MP4 timing trial</h1>
+    <p>
+      Two seconds of synthetic flashes and clicks. Both should coincide at 0.5
+      and 1.5 seconds.
+    </p>
+    <label
+      ><input type="checkbox" /> Delay recording by 500 ms and trim it</label
+    >
+    <p><button>Generate MP4</button></p>
+    <output role="status"></output>
+    <video controls playsinline aria-label="Export playback"></video>
+    <a hidden>Download MP4</a>
+    <script type="module" src="/src/export/trial.ts"></script>
+  </body>
+</html>
