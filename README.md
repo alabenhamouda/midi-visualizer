@@ -14,7 +14,10 @@ The primary workflow is recording MIDI from a digital piano, playing that same M
 
 ## Project status
 
-M0 provides a responsive empty editor shell. The keyboard is decorative. Import, playback and export are disabled. See the [export investigation](docs/EXPORT.md) for codec results and the next milestone.
+Choose **MIDI performance** to open a local format 0 or 1 file. Press **Play** for a silent falling-note preview or move the time slider to inspect a chord. The preview highlights physical key presses across A0–C8. Audio import and editor export remain disabled.
+
+The preview accepts pulses-per-quarter timing, files up to 8 MiB and fewer than 250,000 note, tempo and pedal events. Files with missing releases are rejected. Notes outside the keyboard are counted and hidden.
+
 For the M1 synthetic MP4 trial, open `/spike.html` on the development server. See [trial results and verification](docs/EXPORT.md#m1-desktop-results).
 
 ## Local development

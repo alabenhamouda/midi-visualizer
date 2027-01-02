@@ -171,3 +171,31 @@ footer {
     width: 100%;
   }
 }
+canvas {
+  display: block;
+  width: 100%;
+}
+footer input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  accent-color: #ac98ff;
+}
+button:enabled {
+  background: #baa6ff;
+  color: #151126;
+  cursor: pointer;
+}
+aside {
+  overflow-wrap: anywhere;
+}
+[role="alert"] {
+  color: #ffaaa5;
+}
+@media (max-width: 500px) {
+  footer {
+    gap: 6px;
+    padding: 8px;
+    font-size: 12px;
+  }
+}
